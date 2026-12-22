@@ -31,7 +31,8 @@ COPY . /var/www/html/
 # Pinned to 1.16.0, the exact version the site was tested with.
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 RUN cd /var/www/html \
-    && composer require mongodb/mongodb:1.16.0 --no-dev --no-interaction \
+    && mkdir -p data \
+    && COMPOSER_ALLOW_SUPERUSER=1 composer require mongodb/mongodb:1.16.0 --no-interaction \
     && rm -rf /root/.composer
 
 # Writable dirs for Apache (uploads/cache if the app ever writes files)
