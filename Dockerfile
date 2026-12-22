@@ -32,7 +32,7 @@ COPY . /var/www/html/
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 RUN cd /var/www/html \
     && mkdir -p data \
-    && COMPOSER_ALLOW_SUPERUSER=1 composer require mongodb/mongodb:^1.17 --no-interaction --no-audit \
+    && COMPOSER_ALLOW_SUPERUSER=1 composer require mongodb/mongodb:1.17.1 --no-interaction --no-audit \
     && rm -rf /root/.composer
 
 # Writable dirs for Apache (uploads/cache if the app ever writes files)
