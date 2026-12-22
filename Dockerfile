@@ -21,9 +21,16 @@ RUN a2enmod rewrite headers \
     && printf '<Directory /var/www/html/>\n    Options Indexes FollowSymLinks\n    AllowOverride All\n    Require all granted\n</Directory>\n' > /etc/apache2/conf-available/brandlist.conf \
     && a2enconf brandlist
 
-# Copy the whole site (vendor/ is included in the repo on purpose:
-# there is no composer.lock, so we ship the exact tested library)
+# Copy the whole site
 COPY . /var/www/html/
+
+# vendor/ is not in the GitHub repo (web upload skips big folders),
+# so install the MongoDB library with Composer at build time.
+# Pinned to 1.16.0, the exact version the site was tested with.
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+RUN cd /var/www/html \
+    && composer require mongodb/mongodb:1.16.0 --no-dev --no-interaction --ignore-platform-req=ext-mongodb \
+    && rm -rf /root/.composer
 
 # Writable dirs for Apache (uploads/cache if the app ever writes files)
 RUN chown -R www-data:www-data /var/www/html \
