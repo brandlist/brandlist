@@ -7,6 +7,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libcurl4-openssl-dev \
         libonig-dev \
         pkg-config \
+        unzip \
+        git \
     && rm -rf /var/lib/apt/lists/*
 
 # MongoDB extension (pinned 1.x to match the bundled mongodb/mongodb 1.x
@@ -29,7 +31,7 @@ COPY . /var/www/html/
 # Pinned to 1.16.0, the exact version the site was tested with.
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 RUN cd /var/www/html \
-    && composer require mongodb/mongodb:1.16.0 --no-dev --no-interaction --ignore-platform-req=ext-mongodb \
+    && composer require mongodb/mongodb:1.16.0 --no-dev --no-interaction \
     && rm -rf /root/.composer
 
 # Writable dirs for Apache (uploads/cache if the app ever writes files)
