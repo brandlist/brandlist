@@ -1,0 +1,15 @@
+# Secrets kabhi image mein nahi jayenge
+.env
+.env.*
+!.env.example
+
+# Local / fazool files
+.git
+.gitignore
+*.log
+.DS_Store
+Thumbs.db
+START.bat
+GUIDE.txt
+DEPLOY-STEPS.txt
+docs

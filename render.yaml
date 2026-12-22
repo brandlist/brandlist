@@ -1,0 +1,24 @@
+# BrandList - Render Blueprint (free web service, Docker)
+# Render dashboard -> New -> Blueprint -> ye repo select karo.
+# Env vars ki values deploy ke waqt khud bharni hain (sync: false =
+# value repo mein nahi jati, Render dashboard mein set hoti hai).
+services:
+  - type: web
+    name: brandlist
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      # MongoDB Atlas connection string, masalan:
+      # mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+      - key: MONGO_URI
+        sync: false
+      - key: MONGO_DB
+        value: brandlist_db
+      # Live site ka address, masalan https://brandlist.onrender.com
+      # (custom domain lag jaye to wo wala, baghair aakhri / ke)
+      - key: BASE_URL
+        sync: false
+      # Optional: Brandfetch free key (khali chor do to bhi site chalti hai)
+      - key: BRANDFETCH_CLIENT_ID
+        sync: false

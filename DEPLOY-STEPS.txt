@@ -1,0 +1,70 @@
+BrandList LIVE karne ke steps (Atlas + Render, dono FREE)
+==========================================================
+
+Pehle ye samajh lo: 3 cheezein chahiyein — (1) database MongoDB Atlas par,
+(2) website Render par, (3) code GitHub par taake Render wahan se uthaye.
+Teeno accounts tumhare apne honge, password kahin share nahi karna.
+
+STEP 1 — MongoDB Atlas (database, free)
+---------------------------------------
+1. mongodb.com/atlas par jao, Google se sign up karo.
+2. "Create" -> M0 FREE cluster select karo, region qareeb wala
+   (Mumbai / Singapore), naam rehne do, Create dabao.
+3. Database Access mein ek user banao: username + strong password
+   (password note kar lo, yehi baad mein chahiye hoga).
+4. Network Access mein "Add IP Address" -> "Allow access from anywhere"
+   (0.0.0.0/0) select karo. Ye is liye ke Render ka IP fix nahi hota.
+5. Cluster par "Connect" -> "Drivers" -> connection string copy karo,
+   is tarah ki hogi:
+   mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+   Is mein USER aur PASSWORD apne wale laga lena. Yehi tumhari MONGO_URI hai.
+
+STEP 2 — Code GitHub par
+------------------------
+1. github.com par account banao (agar nahi hai), phir New repository,
+   naam "brandlist", Private rakho.
+2. BrandList folder ki SAARI files upload karo (vendor folder samait —
+   ye zaroori hai). .env file upload NAHI karni (hai hi nahi, theek hai).
+   Dockerfile, render.yaml, .dockerignore bhi saath jayengi.
+
+STEP 3 — Render (website hosting, free)
+---------------------------------------
+1. render.com par GitHub se sign up / login karo.
+2. New -> Blueprint -> apni "brandlist" repo select karo.
+   Render khud render.yaml parh kar service bana lega.
+3. Deploy ke waqt env vars bharo:
+   - MONGO_URI = Step 1 wali connection string
+   - MONGO_DB  = brandlist_db (pehle se bhara hoga)
+   - BASE_URL  = https://brandlist.onrender.com
+                 (jo naam Render de, wahi; aakhir mein / nahi lagana)
+   - BRANDFETCH_CLIENT_ID = khali chor do
+4. Deploy dabao. Pehli dafa 5-10 minute lagenge (Docker image banti hai).
+5. Live link kholo: https://brandlist.onrender.com
+   Database khali hoga, is liye ek dafa ye page kholo:
+   https://brandlist.onrender.com/install.php
+   aur install wala button dabao — saara data (brands, categories,
+   deals) khud ban jayega. Phir homepage refresh karo.
+6. Note: free plan par site 15 minute khali rehne ke baad so jati hai,
+   pehla page khulne mein ~1 minute lag sakta hai. Ye normal hai.
+
+STEP 4 — Apna domain connect karna (jab domain le lo)
+-----------------------------------------------------
+1. Render mein service kholo -> Settings -> Custom Domains -> Add,
+   apna domain likho (masalan brandlist.pk ya www.brandlist.pk).
+2. Render tumhein DNS record dega. Domain jahan se liya hai
+   (Namecheap / GoDaddy / Hostinger waghera) wahan DNS settings mein:
+   - www ke liye: CNAME record -> Render wala address
+     (masalan brandlist.onrender.com)
+   - baghair www (root domain) ke liye: A record -> Render jo IP de
+     wahi lagao (Render khud screen par bata dega, wahi copy karna).
+3. DNS lagne mein 10 minute se kuch ghante lag sakte hain.
+   Render khud free SSL (https) laga dega jab DNS verify ho jaye.
+4. Domain chal jaye to Render -> Environment mein BASE_URL ko
+   https://www.tumhara-domain.com kar do aur save karo
+   (service khud restart ho jayegi).
+
+Masla aaye to:
+- "MongoDB nahi chal raha" page aaye = MONGO_URI ghalat hai ya Atlas
+  Network Access mein 0.0.0.0/0 nahi lagaya. Dono check karo.
+- Deploy fail ho = Render -> Logs mein error parho, screenshot bhej do.
+- Site slow khule pehli dafa = free plan ki neend hai, ghabrana nahi.

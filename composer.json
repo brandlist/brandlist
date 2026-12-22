@@ -1,0 +1,1 @@
+{"autoload":{"psr-4":{"BrandList\\":"src/"}},"description":"BrandList - All Brands. One List. Pakistani brands and discounts discovery platform (PHP + MongoDB).","license":"MIT","name":"brandlist/brandlist","require":{"mongodb/mongodb":"^1.16","php":">=8.1"},"type":"project"}

@@ -1,0 +1,8 @@
+# BrandList .gitignore
+# NOTE: /vendor/ yahan NAHI hai — hosting (Render) ke liye vendor repo
+# mein jana zaroori hai, kyun ke composer.lock nahi hai aur yehi tested
+# library live chalegi.
+.env
+*.log
+.DS_Store
+Thumbs.db

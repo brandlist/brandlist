@@ -1,0 +1,176 @@
+============================================================
+  BrandList Website - Asaan Guide
+  Pyar se, step by step. Ghabrana nahi, kul 6 step hain.
+============================================================
+
+Pehle ek baat samajh lo:
+Ye website PHP mein bani hai. Sirf VS Code se nahi chalti.
+VS Code sirf code DEKHNE aur BADALNE ke liye hai.
+Website chalane ke liye 2 cheezein chahiyein:
+  1. XAMPP  (website chalata hai)
+  2. MongoDB (data rakhta hai - brands, deals, users)
+Dono ek hi dafa install karne hain. Us ke baad bas browser
+mein website khul jayegi.
+
+------------------------------------------------------------
+STEP 1: XAMPP install karo
+------------------------------------------------------------
+1. Ye website kholo: https://www.apachefriends.org/download.html
+2. Windows wala XAMPP download karo (PHP 8.2 ya 8.3 wala).
+3. Download ki hui file par double click karo, Next, Next,
+   Next karke install kar lo. Jagah C:\xampp hi rehne do.
+4. Install ho jaye to XAMPP Control Panel kholo
+   (Start menu mein "XAMPP" likho, aa jayega).
+5. Apache ke samne "Start" wala button dabao.
+   Apache ke naam ke peeche hara (green) rang aa jaye to
+   samjho chal gaya.
+
+Agar error aaye:
+- "Port 80 in use" aaye to Skype ya koi aur program band
+  karke dobara Start dabao.
+- Windows pooche "Allow access?" to Allow kar do.
+
+------------------------------------------------------------
+STEP 2: MongoDB install karo
+------------------------------------------------------------
+1. Ye website kholo:
+   https://www.mongodb.com/try/download/community
+2. Windows wala MongoDB Community Server download karo
+   (MSI file).
+3. Double click karo, Next karte jao.
+   Ek jagah "Install MongoDB as a Service" aayega -
+   us par tick laga rehne do. Is se MongoDB khud
+   chalta rahega, tumhe roz start nahi karna hoga.
+4. "Install MongoDB Compass" par bhi tick rehne do
+   (ye data dekhne ke kaam aata hai).
+5. Install khatam ho jaye to computer ek dafa restart
+   kar lo, taake MongoDB service chal pare.
+
+Agar error aaye:
+- Error 1723 ya install beech mein ruk jaye to:
+  pehle computer restart karo, phir installer par
+  right click karke "Run as administrator" chalao.
+- Phir bhi na ho to purana adhoora MongoDB
+  Settings > Apps mein ja kar uninstall karo,
+  restart karo, phir dobara install karo.
+
+------------------------------------------------------------
+STEP 3: PHP ko MongoDB se milao (chhota sa kaam)
+------------------------------------------------------------
+Website PHP mein hai aur data MongoDB mein, dono ko
+jorne ke liye ek chhoti si file lagani hai. Bas ek dafa.
+
+1. Pehle apna PHP version dekho:
+   - XAMPP Control Panel mein Apache ke samne "Shell"
+     wala button dabao. Kaali si window khulegi.
+   - Us mein ye likh kar Enter dabao:  php -v
+   - Pehli line mein version aayega, masalan:
+     PHP 8.2.12   (matlab version 8.2 hai)
+2. Ye website kholo:
+   https://pecl.php.net/package/mongodb
+3. Wahan sab se upar wali nayi version (1.16 ya us se
+   nayi) ke samne "DLL" par click karo.
+4. List mein se wo file download karo jis mein tumhara
+   PHP version likha ho aur "nts" NA likha ho.
+   Masalan PHP 8.2 hai to:
+   php_mongodb-1.16.0-8.2-ts-vs16-x64.zip
+   ("ts" wali leni hai, "nts" wali nahi.)
+5. Zip kholo, andar se php_mongodb.dll wali file nikalo
+   aur is folder mein copy kar do:
+   C:\xampp\php\ext\
+6. Ab ye file Notepad mein kholo:
+   C:\xampp\php\php.ini
+   Us ke bilkul aakhir mein ye ek line likh kar save karo:
+   extension=mongodb
+7. XAMPP Control Panel mein Apache ko Stop karke
+   dobara Start karo.
+
+Agar error aaye:
+- Website par "extension nahi lagi" wala message aaye
+  to matlab ya dll ghalat version ki hai, ya php.ini
+  mein line nahi likhi, ya Apache restart nahi kiya.
+  Teeno dobara check karo.
+
+------------------------------------------------------------
+STEP 4: BrandList folder sahi jagah rakho
+------------------------------------------------------------
+1. Is ZIP ko kholo (right click > Extract All).
+2. Andar "BrandList" naam ka folder hoga.
+   Us poore folder ko copy karke yahan rakho:
+   C:\xampp\htdocs\
+   Matlab aakhir mein aisa hona chahiye:
+   C:\xampp\htdocs\BrandList\index.php
+3. Us folder ke andar START.bat par double click karo.
+   Wo khud check karke bata dega sab theek hai ya
+   kuch reh gaya hai.
+
+------------------------------------------------------------
+STEP 5: Database banao (ek click)
+------------------------------------------------------------
+1. XAMPP mein Apache Start rakho.
+2. Browser (Chrome) mein ye likho:
+   http://localhost/BrandList/install.php
+3. "Database Banao" wala button dabao.
+   Database, 50 brands, deals, sab khud ban jayega.
+4. Phir "Admin account banao" par click karke apna
+   naam, email aur password daal do. Ye tumhara
+   admin login hoga, password yaad rakhna.
+
+Agar error aaye:
+- Page hi na khule to Apache Start hai ya nahi,
+  pehle wo dekho.
+- "MongoDB se connection nahi ho raha" aaye to
+  Step 2 dobara check karo, computer restart karke
+  phir try karo.
+
+------------------------------------------------------------
+STEP 6: Website chalao
+------------------------------------------------------------
+Browser mein ye kholo:
+   http://localhost/BrandList
+
+Bas! Website chal gayi. Har dafa chalane ke liye sirf
+XAMPP mein Apache Start karna hai, phir ye address
+browser mein kholna hai.
+
+------------------------------------------------------------
+VS Code mein code kaise dekhein?
+------------------------------------------------------------
+1. VS Code kholo.
+2. File > Open Folder par click karo.
+3. Ye folder chuno: C:\xampp\htdocs\BrandList
+4. Left side saari files aa jayengi. Kisi file par
+   click karo, code nazar aayega.
+5. Code badlo to Ctrl+S se save karo, phir browser
+   mein page refresh karo - tabdeeli nazar aa jayegi.
+
+Yaad rakho: VS Code mein "Run" dabane se website nahi
+chalti. Website hamesha browser mein chalti hai:
+http://localhost/BrandList
+
+------------------------------------------------------------
+Aam maslay aur un ka hal
+------------------------------------------------------------
+Masla: Browser mein "localhost" khulta hi nahi.
+Hal:   XAMPP mein Apache Start karo.
+
+Masla: "MongoDB nahi chal raha" wala page aata hai.
+Hal:   Computer restart karo. Phir bhi aaye to
+       Step 2 wala MongoDB dobara install karo.
+
+Masla: "Extension nahi lagi" wala page aata hai.
+Hal:   Step 3 dobara karo - sahi version ki dll,
+       php.ini mein line, Apache restart.
+
+Masla: Website khulti hai lekin brands nazar nahi aate.
+Hal:   http://localhost/BrandList/install.php khol
+       kar "Database Banao" dabao.
+
+Masla: Admin login bhool gaya.
+Hal:   install.php dobara chala kar data fresh karo,
+       phir naya admin banao. (Purana data mit jayega.)
+
+============================================================
+  Ho gaya! Ab website tumhari hai. Koi step atke to
+  START.bat chalao, wo bata dega kya reh gaya hai.
+============================================================
