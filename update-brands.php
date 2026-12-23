@@ -9,6 +9,14 @@
 // (duplicate brands nahi bante).
 
 $newBrands = [
+    ['Limelight', 'limelight', 'clothing-fashion', 'https://www.limelight.pk', 'Lahore', 'Pakistani fashion brand for women, men and kids - pret, unstitched and western wear.'],
+    ['Sapphire', 'sapphire', 'clothing-fashion', 'https://pk.sapphireonline.pk', 'Lahore', 'Ready-to-wear, unstitched fabric and home textiles.'],
+    ['Khaadi', 'khaadi', 'clothing-fashion', 'https://pk.khaadi.com', 'Karachi', 'Hand-woven inspired ready-to-wear, unstitched and home collections.'],
+    ['Alkaram Studio', 'alkaram-studio', 'clothing-fashion', 'https://www.alkaramstudio.com', 'Karachi', 'Unstitched fabric, ready-to-wear and home textiles.'],
+    ['Edenrobe', 'edenrobe', 'clothing-fashion', 'https://edenrobe.com', 'Karachi', 'Ready-to-wear and unstitched collections for women and men.'],
+    ['Gul Ahmed', 'gul-ahmed', 'clothing-fashion', 'https://www.gulahmedshop.com', 'Karachi', 'Unstitched fabric, ready-to-wear and home textiles.'],
+    ['Nishat Linen', 'nishat-linen', 'clothing-fashion', 'https://nishatlinen.com', 'Lahore', 'Ready-to-wear, unstitched and home linen collections.'],
+    ['Sana Safinaz', 'sana-safinaz', 'clothing-fashion', 'https://www.sanasafinaz.com', 'Karachi', 'Luxury pret, unstitched and formal collections for women.'],
     ['LAMA', 'lama', 'clothing-fashion', 'https://www.lamaretail.com', 'Lahore', 'High-street western and eastern apparel, footwear and accessories for women, men and children.'],
     ['Bareeze', 'bareeze', 'clothing-fashion', 'https://www.bareeze.com', 'Lahore', 'Premium embroidered unstitched fabric and ready-to-wear for women and men.'],
     ['Asim Jofa', 'asim-jofa', 'clothing-fashion', 'https://www.asimjofa.com', 'Karachi', 'Embroidered festive, luxury and unstitched collections for women and men.'],
@@ -198,8 +206,8 @@ if (!extension_loaded('mongodb')) {
 } else {
     require_once __DIR__ . '/vendor/autoload.php';
     try {
-        $client = new MongoDB\Client('mongodb://127.0.0.1:27017', [], ['serverSelectionTimeoutMS' => 3000]);
-        $db = $client->selectDatabase('brandlist_db');
+        $client = new MongoDB\Client(getenv('MONGO_URI') ?: ($_ENV['MONGO_URI'] ?? 'mongodb://127.0.0.1:27017'), [], ['serverSelectionTimeoutMS' => 3000]);
+        $db = $client->selectDatabase(getenv('MONGO_DB') ?: ($_ENV['MONGO_DB'] ?? 'brandlist_db'));
         $db->command(['ping' => 1]);
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -214,6 +222,19 @@ if (!extension_loaded('mongodb')) {
                 $i++;
                 if (!isset($catIds[$catSlug])) { continue; }
                 $existing = $db->brands->findOne(['slug' => $slug]);
+                if ($existing && (($existing['source'] ?? '') === 'api')) {
+                    // Ghalat API wala record (masalan Belgium wala Limelight)
+                    // asal Pakistani brand se badal do.
+                    $host = parse_url($website, PHP_URL_HOST);
+                    $db->brands->updateOne(['_id' => $existing['_id']], ['$set' => [
+                        'brand_name' => $name, 'description' => $desc,
+                        'category_id' => $catIds[$catSlug],
+                        'logo_url' => 'https://www.google.com/s2/favicons?domain=' . $host . '&sz=128',
+                        'website' => $website, 'location' => $city, 'source' => 'local',
+                        'updated_at' => new MongoDB\BSON\UTCDateTime(),
+                    ], '$unset' => ['is_international' => '']]);
+                    $added++; continue;
+                }
                 if ($existing) { $already++; continue; }
                 $host = parse_url($website, PHP_URL_HOST);
                 $db->brands->insertOne([

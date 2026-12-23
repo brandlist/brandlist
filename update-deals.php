@@ -51,8 +51,8 @@ if (!extension_loaded('mongodb')) {
 } else {
     require_once __DIR__ . '/vendor/autoload.php';
     try {
-        $client = new MongoDB\Client('mongodb://127.0.0.1:27017', [], ['serverSelectionTimeoutMS' => 3000]);
-        $db = $client->selectDatabase('brandlist_db');
+        $client = new MongoDB\Client(getenv('MONGO_URI') ?: ($_ENV['MONGO_URI'] ?? 'mongodb://127.0.0.1:27017'), [], ['serverSelectionTimeoutMS' => 3000]);
+        $db = $client->selectDatabase(getenv('MONGO_DB') ?: ($_ENV['MONGO_DB'] ?? 'brandlist_db'));
         $db->command(['ping' => 1]);
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
